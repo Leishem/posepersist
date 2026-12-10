@@ -1,7 +1,7 @@
 # Licence allowlist
 
 The code written for PosePersist is released under the PolyForm Noncommercial
-License 1.0.0. See LICENSE. Academic use is free, including use by educational
+License 1.0.0. See LICENSE.md. Academic use is free, including use by educational
 institutions and public research organizations. Commercial use is not granted.
 Files that carry their own licence notice keep that licence.
 
