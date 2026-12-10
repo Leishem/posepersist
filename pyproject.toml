@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "interaction-ml"
 version = "0.1.0"
 description = "Protein-ligand interaction analyzer. Phase 0 is the rule-based candidate engine."
+license = {file = "LICENSE"}
 requires-python = ">=3.11"
 dependencies = [
     "numpy",

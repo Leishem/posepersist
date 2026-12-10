@@ -1,8 +1,14 @@
 # Licence allowlist
 
+The code written for PosePersist is released under the PolyForm Noncommercial
+License 1.0.0. See LICENSE. Academic use is free, including use by educational
+institutions and public research organizations. Commercial use is not granted.
+Files that carry their own licence notice keep that licence.
+
 Only items marked Allowed may be imported, downloaded, or trained on.
 Pin versions at each release and re-check licences, because licences can change.
-This list is not legal advice.
+This list is not legal advice. The tables below are third-party items. They
+are not the licence of PosePersist.
 
 ## Allowed packages (shipped or imported)
 

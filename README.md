@@ -176,4 +176,4 @@ Useful flags:
 
 ## 7. What this copy contains
 
-The scorer, the rule engine, the window, the tests, the strict-preset checkpoint `checkpoints/submission/phase2_lgbm.pkl`, the chemical component dictionary under `data/ccd/`, and this example. Training matrices, trajectory archives, and the manuscript are not in the tool copy. Licences for the packages are listed in `LICENSES_ALLOWLIST.md` and credited in `NOTICE.md`.
+The scorer, the rule engine, the window, the tests, the strict-preset checkpoint `checkpoints/submission/phase2_lgbm.pkl`, the chemical component dictionary under `data/ccd/`, and this example. Training matrices, trajectory archives, and the manuscript are not in the tool copy. PosePersist's own code is released under the PolyForm Noncommercial License 1.0.0 (see `LICENSE`). Academic use is free. Commercial use is not granted. Licences for the packages it uses are listed in `LICENSES_ALLOWLIST.md` and credited in `NOTICE.md`.
