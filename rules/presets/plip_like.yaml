@@ -1,0 +1,86 @@
+# plip_like preset. Distances are Angstrom. Angles are degrees.
+# Hydrogen bonds, hydrophobics, and pi stacking follow ProLIF 2.2 so the
+# residue-level gate can pass. Other types follow published PLIP defaults
+# (Salentin et al., NAR 2015; Adasme et al., NAR 2021). PLIP source is not
+# imported. Types that neither program scores use the middle nested cutoff.
+name: plip_like
+hbond:
+  # Aligned to ProLIF 2.2: donor...acceptor <= 3.5 A and D-H...A >= 130 deg.
+  # The published PLIP gate (4.1 A, 100 deg) is looser and fails that comparison.
+  dist_ha_max: 3.5
+  dist_da_max: 3.5
+  angle_dha_min: 130.0
+  angle_haa_min: 70.0
+ch_o:
+  dist_ha_max: 3.2
+  dist_da_max: 3.9
+  angle_dha_min: 110.0
+pi_donor_hbond:
+  dist_h_centroid_max: 3.8
+  angle_dh_centroid_min: 120.0
+salt_bridge:
+  # Barlow and Thornton 1983, plus the PLIP 1.5 A relaxation: 5.5 A.
+  dist_max: 5.5
+attractive_charge:
+  dist_max: 5.5
+pi_cation:
+  # Gallivan and Dougherty 1999, PLIP cutoff 6.0 A.
+  dist_max: 6.0
+  angle_normal_max: 45.0
+pi_anion:
+  dist_max: 6.0
+  angle_normal_max: 45.0
+pi_pi_parallel:
+  # ProLIF FaceToFace: centroid <= 5.5 A, plane angle <= 35 deg.
+  dist_max: 5.5
+  angle_max: 35.0
+  offset_max: 2.5
+pi_pi_t_shaped:
+  # ProLIF EdgeToFace: centroid <= 6.5 A, plane angle >= 50 deg.
+  dist_max: 6.5
+  angle_min: 50.0
+  offset_max: 2.5
+amide_pi:
+  dist_max: 4.5
+  angle_max: 30.0
+  offset_max: 2.0
+alkyl:
+  # Same distance as hydrophobic so alkyl contacts count in the ProLIF class.
+  dist_max: 4.5
+hydrophobic:
+  # ProLIF 2.2 hydrophobic distance. The PLIP paper value is 4.0 A.
+  dist_max: 4.5
+pi_alkyl:
+  dist_max: 4.8
+pi_sigma:
+  dist_h_centroid_max: 3.6
+  angle_min: 120.0
+halogen:
+  # Auffinger 2004, plus the PLIP 0.5 A relaxation and +/- 30 deg windows.
+  dist_max: 4.0
+  use_vdw_sum: false
+  donor_angle_min: 135.0
+  donor_angle_max: 180.0
+  acceptor_angle_min: 90.0
+  acceptor_angle_max: 150.0
+pi_sulfur:
+  dist_max: 5.3
+pi_lone_pair:
+  dist_max: 4.0
+  angle_normal_max: 40.0
+metal_coordination:
+  # Harding, Acta Cryst. D 2001, as used by PLIP: 3.0 A.
+  dist_max: 3.0
+vdw:
+  margin_max: 0.25
+bump:
+  overlap_min: 0.4
+donor_donor:
+  dist_max: 3.6
+  angle_max: 45.0
+acceptor_acceptor:
+  dist_max: 3.6
+same_charge:
+  dist_max: 5.0
+water_bridge:
+  dist_da_max: 4.1

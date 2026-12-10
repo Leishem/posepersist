@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="961" viewBox="0 0 1100 961">
+<rect x="0" y="0" width="1100" height="961" fill="#FFFFFF"/>
+<style>text { font-family: Arial, Helvetica, sans-serif; }.title { font-size: 15px; font-weight: 700; fill: #1D232B; }.sub { font-size: 11px; fill: #5B6670; }.atom { font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }.disc { font-size: 11px; font-weight: 700; fill: #1D232B; text-anchor: middle; dominant-baseline: central; }.dist { font-size: 9px; fill: #333333; text-anchor: middle; dominant-baseline: central; }.legend { font-size: 11px; fill: #1D232B; }.caveat { font-size: 10px; fill: #5B6670; }</style>
+<text class="title" x="24" y="24">Ligand E20 (ML view)</text>
+<text class="sub" x="24" y="42">Residues: 5 | Edges: 5 | Crossings: 1</text>
+<g id="edges">
+<line x1="377.63" y1="403.23" x2="249.93" y2="575.62" stroke="#332288" stroke-width="3.40" stroke-opacity="0.740" stroke-linecap="round"><title>Pi-pi parallel (strong, 3.82 A)</title></line>
+<rect x="288.53" y="474.09" width="28" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.82"/>
+<text class="dist" x="302.53" y="481.09">3.8 A</text>
+<line x1="413.11" y1="236.66" x2="227.27" y2="250.98" stroke="#0072B2" stroke-width="3.40" stroke-opacity="0.415" stroke-linecap="round"><title>Hydrogen bond (strong, 1.91 A)</title></line>
+<rect x="305.11" y="222.86" width="28" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.82"/>
+<text class="dist" x="319.11" y="229.86">1.9 A</text>
+<line x1="657.08" y1="318.37" x2="872.66" y2="306.37" stroke="#7B2D8E" stroke-width="3.40" stroke-opacity="0.300" stroke-linecap="round"><title>Pi-sigma (strong, 3.03 A)</title></line>
+<rect x="751.65" y="319.35" width="28" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.82"/>
+<text class="dist" x="765.65" y="326.35">3.0 A</text>
+<line x1="377.63" y1="403.23" x2="372.26" y2="695.43" stroke="#7B2D8E" stroke-width="3.40" stroke-opacity="0.300" stroke-linecap="round"><title>Pi-sigma (strong, 2.94 A)</title></line>
+<rect x="346.95" y="542.07" width="28" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.82"/>
+<text class="dist" x="360.95" y="549.07">2.9 A</text>
+<line x1="789.71" y1="485.97" x2="858.53" y2="231.82" stroke="#332288" stroke-width="3.40" stroke-opacity="0.594" stroke-linecap="round"><title>Pi-pi parallel (strong, 3.89 A)</title></line>
+<rect x="823.63" y="355.55" width="28" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.82"/>
+<text class="dist" x="837.63" y="362.55">3.9 A</text>
+</g>
+<g id="ligand">
+<line x1="316.58" y1="412.19" x2="354.87" y2="460.57" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="314.54" y1="413.8" x2="352.83" y2="462.18" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="316.58" y1="412.19" x2="339.34" y2="354.84" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="319.0" y1="413.15" x2="341.76" y2="355.8" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="316.58" y1="412.19" x2="255.54" y2="421.16" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="354.87" y1="460.57" x2="415.92" y2="451.61" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="355.25" y1="463.14" x2="416.3" y2="454.18" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="354.87" y1="460.57" x2="332.12" y2="517.93" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="415.92" y1="451.61" x2="438.68" y2="394.26" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="418.34" y1="452.57" x2="441.1" y2="395.22" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="438.68" y1="394.26" x2="400.39" y2="345.87" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="440.72" y1="392.65" x2="402.43" y2="344.26" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="438.68" y1="394.26" x2="496.52" y2="372.8" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="400.39" y1="345.87" x2="339.34" y2="354.84" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="400.01" y1="343.3" x2="338.96" y2="352.27" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="400.39" y1="345.87" x2="434.58" y2="294.51" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="434.58" y1="294.51" x2="493.98" y2="311.15" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="436.64" y1="293.74" x2="415.17" y2="235.89" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="432.52" y1="295.28" x2="411.05" y2="237.43" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="493.98" y1="311.15" x2="496.52" y2="372.8" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="493.98" y1="311.15" x2="542.37" y2="272.86" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="542.37" y1="272.86" x2="599.72" y2="295.61" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="599.72" y1="295.61" x2="648.11" y2="257.32" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="599.72" y1="295.61" x2="608.69" y2="356.65" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="648.11" y1="257.32" x2="705.46" y2="280.07" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="705.46" y1="280.07" x2="714.43" y2="341.12" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="714.43" y1="341.12" x2="666.04" y2="379.41" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="714.43" y1="341.12" x2="771.78" y2="363.88" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="666.04" y1="379.41" x2="608.69" y2="356.65" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="771.78" y1="363.88" x2="780.74" y2="424.93" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="780.74" y1="424.93" x2="838.1" y2="447.68" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="779.78" y1="427.35" x2="837.14" y2="450.1" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="780.74" y1="424.93" x2="732.36" y2="463.22" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="779.13" y1="422.89" x2="730.75" y2="461.18" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="838.1" y1="447.68" x2="847.06" y2="508.73" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="835.53" y1="448.06" x2="844.49" y2="509.11" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="847.06" y1="508.73" x2="798.67" y2="547.02" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="845.45" y1="506.69" x2="797.06" y2="544.98" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="798.67" y1="547.02" x2="741.33" y2="524.26" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="799.63" y1="544.6" x2="742.29" y2="521.84" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="741.33" y1="524.26" x2="732.36" y2="463.22" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="743.9" y1="523.88" x2="734.93" y2="462.84" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round" stroke-dasharray="4,3"/>
+<line x1="255.54" y1="421.16" x2="232.78" y2="478.5" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="332.12" y1="517.93" x2="271.07" y2="526.89" stroke="#1D232B" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="714.43" cy="341.12" r="9" fill="#FFFFFF"/>
+<text class="atom" x="714.43" y="341.12" fill="#1F4E8C">N</text>
+<circle cx="413.11" cy="236.66" r="9" fill="#FFFFFF"/>
+<text class="atom" x="413.11" y="236.66" fill="#B2182B">O</text>
+<circle cx="255.54" cy="421.16" r="9" fill="#FFFFFF"/>
+<text class="atom" x="255.54" y="421.16" fill="#B2182B">O</text>
+<circle cx="332.12" cy="517.93" r="9" fill="#FFFFFF"/>
+<text class="atom" x="332.12" y="517.93" fill="#B2182B">O</text>
+</g>
+<g id="ring-centers">
+<line x1="377.63" y1="403.23" x2="249.93" y2="575.62" stroke="#332288" stroke-width="3.40" stroke-opacity="0.740" stroke-linecap="round"/>
+<circle cx="377.63" cy="403.23" r="38.3" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="3,2"><title>Pi-pi parallel (strong, 3.82 A) ring center</title></circle>
+<line x1="657.08" y1="318.37" x2="872.66" y2="306.37" stroke="#7B2D8E" stroke-width="3.40" stroke-opacity="0.300" stroke-linecap="round"/>
+<circle cx="657.08" cy="318.37" r="38.3" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="3,2"><title>Pi-sigma (strong, 3.03 A) ring center</title></circle>
+<line x1="377.63" y1="403.23" x2="372.26" y2="695.43" stroke="#7B2D8E" stroke-width="3.40" stroke-opacity="0.300" stroke-linecap="round"/>
+<circle cx="377.63" cy="403.23" r="38.3" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="3,2"><title>Pi-sigma (strong, 2.94 A) ring center</title></circle>
+<line x1="789.71" y1="485.97" x2="858.53" y2="231.82" stroke="#332288" stroke-width="3.40" stroke-opacity="0.594" stroke-linecap="round"/>
+<circle cx="789.71" cy="485.97" r="38.3" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="3,2"><title>Pi-pi parallel (strong, 3.89 A) ring center</title></circle>
+</g>
+<g id="residues">
+<circle cx="219.81" cy="616.28" r="50.6" fill="#F3F5F8" fill-opacity="1.0" stroke="#334155" stroke-width="1.6"/>
+<text class="disc" x="219.81" y="616.28" font-size="8.0" text-anchor="middle" dominant-baseline="central">TRP286 A</text>
+<circle cx="176.82" cy="254.87" r="50.6" fill="#F3F5F8" fill-opacity="1.0" stroke="#334155" stroke-width="1.6"/>
+<text class="disc" x="176.82" y="254.87" font-size="8.0" text-anchor="middle" dominant-baseline="central">PHE295 A</text>
+<circle cx="923.18" cy="303.56" r="50.6" fill="#F3F5F8" fill-opacity="1.0" stroke="#334155" stroke-width="1.6"/>
+<text class="disc" x="923.18" y="303.56" font-size="8.0" text-anchor="middle" dominant-baseline="central">PHE338 A</text>
+<circle cx="371.33" cy="746.02" r="50.6" fill="#F3F5F8" fill-opacity="1.0" stroke="#334155" stroke-width="1.6"/>
+<text class="disc" x="371.33" y="746.02" font-size="8.0" text-anchor="middle" dominant-baseline="central">TYR341 A</text>
+<circle cx="871.76" cy="182.98" r="50.6" fill="#F3F5F8" fill-opacity="1.0" stroke="#334155" stroke-width="1.6"/>
+<text class="disc" x="871.76" y="182.98" font-size="8.0" text-anchor="middle" dominant-baseline="central">TRP86 A</text>
+</g>
+<g id="legend">
+<line x1="351.5" y1="923" x2="373.5" y2="923" stroke="#332288" stroke-width="4" stroke-linecap="round"/>
+<text class="legend" x="379.5" y="927">Pi-pi parallel</text>
+<line x1="507.5" y1="923" x2="529.5" y2="923" stroke="#0072B2" stroke-width="4" stroke-linecap="round"/>
+<text class="legend" x="535.5" y="927">Hydrogen bond</text>
+<line x1="656.5" y1="923" x2="678.5" y2="923" stroke="#7B2D8E" stroke-width="4" stroke-linecap="round"/>
+<text class="legend" x="684.5" y="927">Pi-sigma</text>
+</g>
+<text class="caveat" x="24" y="945">Persistence is the forecast probability that a contact present in this pose survives at least half of 10 ns of molecular dynamics. It is not a binding affinity and it is not a measurement.</text>
+</svg>

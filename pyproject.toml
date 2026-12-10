@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interaction-ml"
+version = "0.1.0"
+description = "Protein-ligand interaction analyzer. Phase 0 is the rule-based candidate engine."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "rdkit",
+    "gemmi",
+    "biotite",
+    "hydride",
+    "pyyaml",
+    "jsonschema",
+    "pandas",
+    "pyarrow",
+    "h5py",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+propka = ["pdb2pqr"]
+bench = ["prolif"]
+dev = ["pytest", "ruff", "mypy"]
+
+[project.scripts]
+iaml = "cli:main"
+
+[tool.setuptools]
+py-modules = ["cli"]
+packages = ["core", "rules"]
+
+[tool.setuptools.package-data]
+rules = ["presets/*.yaml", "contact_report.schema.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 180
+target-version = "py311"
+src = ["core", "rules", "cli.py", "tests", "bench", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+files = ["core"]
+ignore_missing_imports = true
+mypy_path = "typings"
+
+[[tool.mypy.overrides]]
+module = ["rdkit", "rdkit.*", "gemmi", "biotite", "biotite.*", "hydride", "hydride.*"]
+follow_imports = "skip"
+ignore_missing_imports = true

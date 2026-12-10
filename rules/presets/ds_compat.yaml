@@ -1,0 +1,85 @@
+# ds_compat preset. Distances are Angstrom. Angles are degrees.
+# This is the loosest preset: every plip_like contact also passes ds_compat.
+# Discovery Studio Visualizer defaults are proprietary. The values below follow
+# numbers users read from the Non-bond Interaction advanced dialog and from the
+# DS help topic, widened where that dialog is tighter than PLIP.
+# Widened on purpose:
+#   hydrogen-bond D...A is 4.1 A here so it contains PLIP; the dialog value
+#   usually quoted for DS is 3.4 A.
+#   pi-cation is 6.0 A so it contains PLIP; some DS dialogs show 5.0 A.
+name: ds_compat
+hbond:
+  dist_ha_max: 4.1
+  dist_da_max: 4.1
+  angle_dha_min: 90.0
+  angle_haa_min: 70.0
+ch_o:
+  # Carbon hydrogen bond dialog values are commonly 3.8 to 4.0 A.
+  dist_ha_max: 3.6
+  dist_da_max: 4.2
+  angle_dha_min: 90.0
+pi_donor_hbond:
+  dist_h_centroid_max: 4.3
+  angle_dh_centroid_min: 100.0
+salt_bridge:
+  # Attractive-charge dialog values are commonly 5.6 A.
+  dist_max: 5.6
+attractive_charge:
+  dist_max: 5.6
+pi_cation:
+  dist_max: 6.0
+  angle_normal_max: 60.0
+pi_anion:
+  dist_max: 6.0
+  angle_normal_max: 60.0
+pi_pi_parallel:
+  # Stacked dialog values are commonly centroid 5.5 A and about 40 deg.
+  dist_max: 5.5
+  angle_max: 40.0
+  offset_max: 2.5
+pi_pi_t_shaped:
+  # T-shaped dialog values are commonly centroid 6.5 A.
+  dist_max: 6.5
+  angle_min: 50.0
+  offset_max: 2.5
+amide_pi:
+  dist_max: 5.5
+  angle_max: 40.0
+  offset_max: 2.5
+alkyl:
+  # Alkyl dialog values are commonly 5.5 A.
+  dist_max: 5.5
+hydrophobic:
+  dist_max: 5.5
+pi_alkyl:
+  dist_max: 5.5
+pi_sigma:
+  dist_h_centroid_max: 4.0
+  angle_min: 100.0
+halogen:
+  dist_max: 4.5
+  use_vdw_sum: false
+  donor_angle_min: 120.0
+  donor_angle_max: 180.0
+  acceptor_angle_min: 80.0
+  acceptor_angle_max: 160.0
+pi_sulfur:
+  dist_max: 6.0
+pi_lone_pair:
+  dist_max: 4.5
+  angle_normal_max: 50.0
+metal_coordination:
+  dist_max: 3.2
+vdw:
+  margin_max: 0.5
+bump:
+  overlap_min: 0.25
+donor_donor:
+  dist_max: 4.0
+  angle_max: 60.0
+acceptor_acceptor:
+  dist_max: 4.0
+same_charge:
+  dist_max: 5.6
+water_bridge:
+  dist_da_max: 4.1

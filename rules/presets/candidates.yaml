@@ -1,0 +1,8 @@
+# candidates mode is not a hand-written cutoff table.
+# rules.engine builds it as the union of strict, plip_like, and ds_compat,
+# then adds 0.5 Angstrom to every distance and offset maximum and subtracts
+# 10 degrees from every angle minimum (and widens angle maxima by 10 degrees).
+name: candidates
+margin_angstrom: 0.5
+angle_margin_deg: 10.0
+overlap_margin_angstrom: 0.1

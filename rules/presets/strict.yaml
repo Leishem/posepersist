@@ -1,0 +1,92 @@
+# Strict preset. Distances are Angstrom. Angles are degrees.
+# Every numeric cutoff is tighter than or equal to plip_like, which is tighter
+# than or equal to ds_compat. Where a cited survey used a looser gate than PLIP,
+# the operational value is the tight side of that literature so the subset
+# relation holds. The citation for the looser published number is kept here.
+name: strict
+hbond:
+  # HBPLUS distance: H...A <= 2.5 A (McDonald and Thornton, JMB 1994).
+  # Angle matches the ProLIF 2.2 gate of 130 deg so strict stays inside plip_like.
+  # HBPLUS used 90 deg, which is looser, so it is not the strict angle.
+  dist_ha_max: 2.5
+  dist_da_max: 3.5
+  angle_dha_min: 130.0
+  angle_haa_min: 90.0
+ch_o:
+  # Derewenda, Lee, and Derewenda, JMB 1995, C-H...O contacts inside ~3.5 A.
+  dist_ha_max: 2.7
+  dist_da_max: 3.5
+  angle_dha_min: 130.0
+pi_donor_hbond:
+  # Steiner and Koellner, JMB 2001, X-H...pi. Strict keeps a short, linear contact.
+  dist_h_centroid_max: 3.2
+  angle_dh_centroid_min: 140.0
+salt_bridge:
+  # Barlow and Thornton, JMB 1983, charge-center distance about 4 A.
+  dist_max: 4.0
+attractive_charge:
+  dist_max: 4.0
+pi_cation:
+  # Gallivan and Dougherty, PNAS 1999, on-axis contacts are the short ones.
+  dist_max: 4.5
+  angle_normal_max: 30.0
+pi_anion:
+  dist_max: 4.5
+  angle_normal_max: 30.0
+pi_pi_parallel:
+  # McGaughey, Gagne, and Rappe, JBC 1998. PLIP uses 5.5 A; strict is tighter.
+  dist_max: 4.5
+  angle_max: 20.0
+  offset_max: 1.8
+pi_pi_t_shaped:
+  dist_max: 5.2
+  angle_min: 75.0
+  offset_max: 1.8
+amide_pi:
+  dist_max: 4.0
+  angle_max: 20.0
+  offset_max: 1.5
+alkyl:
+  dist_max: 3.8
+hydrophobic:
+  # Inside the PLIP 4.0 A hydrophobic cutoff.
+  dist_max: 3.8
+pi_alkyl:
+  dist_max: 4.2
+pi_sigma:
+  dist_h_centroid_max: 3.2
+  angle_min: 140.0
+halogen:
+  # Auffinger et al., PNAS 2004: contact within the van der Waals sum.
+  # 3.80 A is the cap (Bondi I + S). use_vdw_sum applies the pair sum.
+  dist_max: 3.8
+  use_vdw_sum: true
+  donor_angle_min: 150.0
+  donor_angle_max: 180.0
+  acceptor_angle_min: 100.0
+  acceptor_angle_max: 140.0
+pi_sulfur:
+  dist_max: 4.5
+pi_lone_pair:
+  dist_max: 3.5
+  angle_normal_max: 30.0
+metal_coordination:
+  # Tighter than the Harding 2001 / PLIP 3.0 A metal-ligand limit.
+  dist_max: 2.6
+vdw:
+  # Contact within the Bondi sum, no extra margin.
+  margin_max: 0.0
+bump:
+  # Heavy-atom overlap in Angstrom. A larger minimum is a stricter clash.
+  overlap_min: 0.6
+donor_donor:
+  # Angle is at the heavy atom, H-D...partner. 0 deg means the hydrogen points
+  # straight at the other donor. A smaller maximum is the tighter gate.
+  dist_max: 3.2
+  angle_max: 30.0
+acceptor_acceptor:
+  dist_max: 3.2
+same_charge:
+  dist_max: 4.0
+water_bridge:
+  dist_da_max: 3.5

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interaction-ml.local/scored-report.schema.json",
+  "title": "ML-graded interaction contact report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "units",
+    "source",
+    "ligand",
+    "caveats",
+    "contacts",
+    "residue_summary",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "units": {
+      "type": "object",
+      "required": ["distance", "angle", "energy"],
+      "properties": {
+        "distance": {"const": "angstrom"},
+        "angle": {"const": "degree"},
+        "energy": {"const": "kcal/mol"}
+      }
+    },
+    "source": {"type": "string"},
+    "ligand": {"type": "string"},
+    "caveats": {
+      "type": "object",
+      "required": ["persistence", "energy"],
+      "properties": {
+        "persistence": {"type": "string"},
+        "energy": {"type": "string"}
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/scored_contact"}
+    },
+    "residue_summary": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/residue_summary"}
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "atom": {
+      "type": "object",
+      "required": ["index", "serial", "name", "element"],
+      "properties": {
+        "index": {"type": "integer"},
+        "serial": {"type": "integer"},
+        "name": {"type": "string"},
+        "element": {"type": "string"},
+        "resname": {"type": "string"},
+        "chain_id": {"type": "string"},
+        "resseq": {"type": "integer"},
+        "icode": {"type": "string"}
+      }
+    },
+    "residue_id": {
+      "type": "object",
+      "required": ["chain_id", "resseq", "icode", "resname"],
+      "properties": {
+        "chain_id": {"type": "string"},
+        "resseq": {"type": "integer"},
+        "icode": {"type": "string"},
+        "resname": {"type": "string"}
+      }
+    },
+    "scored_contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contact_id",
+        "type",
+        "rule_type",
+        "persistence",
+        "uncertainty",
+        "ligand_atoms",
+        "protein_atoms",
+        "residue_id",
+        "distance",
+        "preset_flags"
+      ],
+      "properties": {
+        "contact_id": {"type": "string"},
+        "type": {"type": "string"},
+        "rule_type": {"type": "string"},
+        "tier": {"enum": ["strong", "moderate", "weak", "negligible", "repulsive"]},
+        "persistence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "uncertainty": {"type": "number", "minimum": 0.0},
+        "ood": {"type": "boolean"},
+        "solvent_damping": {"type": "number", "minimum": 0.0},
+        "damped_kcal_mol": {"type": "number"},
+        "sapt_kcal_mol": {
+          "type": "object",
+          "required": ["sapt_elst", "sapt_exch", "sapt_ind", "sapt_disp", "sapt_all"],
+          "properties": {
+            "sapt_elst": {"type": "number"},
+            "sapt_exch": {"type": "number"},
+            "sapt_ind": {"type": "number"},
+            "sapt_disp": {"type": "number"},
+            "sapt_all": {"type": "number"}
+          }
+        },
+        "ligand_atoms": {"type": "array", "items": {"$ref": "#/$defs/atom"}, "minItems": 1},
+        "protein_atoms": {"type": "array", "items": {"$ref": "#/$defs/atom"}, "minItems": 1},
+        "residue_id": {"$ref": "#/$defs/residue_id"},
+        "distance": {"type": "number"},
+        "angles": {"type": "object", "additionalProperties": {"type": "number"}},
+        "geometry": {"type": "object", "additionalProperties": {"type": "number"}},
+        "preset_flags": {"type": "object"}
+      }
+    },
+    "residue_summary": {
+      "type": "object",
+      "required": ["residue_id", "types", "tiers", "n_contacts", "max_persistence", "min_distance"],
+      "properties": {
+        "residue_id": {"$ref": "#/$defs/residue_id"},
+        "types": {"type": "array", "items": {"type": "string"}},
+        "tiers": {"type": "array", "items": {"type": "string"}},
+        "n_contacts": {"type": "integer", "minimum": 1},
+        "max_persistence": {"type": "number"},
+        "min_distance": {"type": "number"}
+      }
+    }
+  }
+}

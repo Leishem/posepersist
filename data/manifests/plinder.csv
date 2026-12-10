@@ -1,0 +1,5 @@
+file,bytes,sha256
+data/raw/plinder/2024-06/v2/manifest.jsonl.gz,207150,9b520375910b2e9bc7d258b0186e21488dc2236991976683a4bfa0ccbaa04e1b
+data/raw/plinder/2024-06/v2/index/annotation_table.parquet,1018256581,d7ff7a087b3d336859afd5e57775fa1a4e9a23c90a7bb4ccbb6a278540ae31e9
+data/raw/plinder/2024-06/v2/splits/split.parquet,10651188,2959fb4b32f8c5cc2d3e12fc810b8905e904496f5538e8d058f47eecee73eb40
+data/raw/plinder/2024-06/v2/fingerprints/ligands_per_system.parquet,34540463,5d4ee32a6ac7b97ba597e6a1eed9d43670b75e869cea09073b4de809e29f810c

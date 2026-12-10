@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interaction-ml.local/contact-report.schema.json",
+  "title": "Interaction contact report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "units",
+    "source",
+    "ligand",
+    "preset",
+    "contacts",
+    "residue_summary",
+    "covalent_links",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "units": {
+      "type": "object",
+      "required": ["distance", "angle"],
+      "properties": {
+        "distance": {"const": "angstrom"},
+        "angle": {"const": "degree"}
+      }
+    },
+    "source": {"type": "string"},
+    "ligand": {"type": "string"},
+    "preset": {"enum": ["strict", "plip_like", "ds_compat", "candidates"]},
+    "contacts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/contact"}
+    },
+    "residue_summary": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/residue_summary"}
+    },
+    "covalent_links": {"type": "array"},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "atom": {
+      "type": "object",
+      "required": ["index", "serial", "name", "element"],
+      "properties": {
+        "index": {"type": "integer"},
+        "serial": {"type": "integer"},
+        "name": {"type": "string"},
+        "element": {"type": "string"},
+        "resname": {"type": "string"},
+        "chain_id": {"type": "string"},
+        "resseq": {"type": "integer"},
+        "icode": {"type": "string"}
+      }
+    },
+    "residue_id": {
+      "type": "object",
+      "required": ["chain_id", "resseq", "icode", "resname"],
+      "properties": {
+        "chain_id": {"type": "string"},
+        "resseq": {"type": "integer"},
+        "icode": {"type": "string"},
+        "resname": {"type": "string"}
+      }
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contact_id",
+        "type",
+        "ligand_atoms",
+        "protein_atoms",
+        "residue_id",
+        "distance",
+        "angles",
+        "preset_flags"
+      ],
+      "properties": {
+        "contact_id": {"type": "string"},
+        "type": {"type": "string"},
+        "ligand_atoms": {"type": "array", "items": {"$ref": "#/$defs/atom"}, "minItems": 1},
+        "protein_atoms": {"type": "array", "items": {"$ref": "#/$defs/atom"}, "minItems": 1},
+        "residue_id": {"$ref": "#/$defs/residue_id"},
+        "distance": {"type": "number"},
+        "angles": {"type": "object", "additionalProperties": {"type": "number"}},
+        "geometry": {"type": "object", "additionalProperties": {"type": "number"}},
+        "preset_flags": {
+          "type": "object",
+          "required": ["strict", "plip_like", "ds_compat", "candidates"],
+          "properties": {
+            "strict": {"type": "boolean"},
+            "plip_like": {"type": "boolean"},
+            "ds_compat": {"type": "boolean"},
+            "candidates": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "residue_summary": {
+      "type": "object",
+      "required": ["residue_id", "types", "n_contacts", "min_distance"],
+      "properties": {
+        "residue_id": {"$ref": "#/$defs/residue_id"},
+        "types": {"type": "array", "items": {"type": "string"}},
+        "n_contacts": {"type": "integer", "minimum": 1},
+        "min_distance": {"type": "number"}
+      }
+    }
+  }
+}

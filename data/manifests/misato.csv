@@ -1,0 +1,6 @@
+file,bytes,sha256
+data/raw/misato/MD.hdf5,132841014019,0bec3b366bb666a180f7a75a5ee1fcd66515da8066c157754a96bad02086d4da
+data/raw/misato/QM.hdf5,343064967,2a7536319512ccfdde6a4f23259b13810cb923058502e4e970b8916bbc3fc210
+data/raw/misato/train_MD.txt,68825,78a2d6f3ab7c4d2eb6792f50c897def8f69af3d9d133d3b4c55965f7330f4368
+data/raw/misato/val_MD.txt,7975,7fee6b3594dcbf2c30ffcb048cc22f6d55eb3ffd24b8b42ca50df54dabad2bf0
+data/raw/misato/test_MD.txt,8060,f5c5eafbb4bb53cfb5c17ca34458c34ae6b76778a1e6146e192a143f48756ce7
