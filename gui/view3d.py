@@ -18,7 +18,7 @@ from PySide6.QtCore import QEvent, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPen
 from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 from pyvistaqt import QtInteractor
-from viz.style import CROWD_TYPES, RING_CENTER_TYPES, STACK_TYPES, TYPE_COLORS, edge_style, is_ring_ring_stack, shown_contact_type, type_label
+from viz.style import CROWD_TYPES, RING_CENTER_TYPES, STACK_TYPES, TYPE_COLORS, display_contacts, edge_style, is_ring_ring_stack, shown_contact_type, type_label
 
 from gui.preferences import DiagramPreferences
 
@@ -356,7 +356,7 @@ class InteractionView3D(QWidget):
         """
         self._structure = structure
         self._report = report
-        shown = list(contacts) if contacts is not None else list(report.get("contacts", []))
+        shown = list(contacts) if contacts is not None else display_contacts(report)
         self._shown = shown
         camera = None if reset_camera else self.plotter.camera_position
         self._clear_labels()

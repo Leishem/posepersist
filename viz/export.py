@@ -15,7 +15,7 @@ import matplotlib
 from matplotlib.patches import Circle
 
 from viz.layout2d import DiagramLayout, LigandAtom2D
-from viz.style import edge_style, type_label
+from viz.style import display_contacts, edge_style, type_label
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -640,7 +640,7 @@ def to_pymol(report: dict, structure_path: str | Path, path: str | Path) -> Path
         "util.cbag ligand_sel",
     ]
     res_selectors: list[str] = []
-    for idx, contact in enumerate(report.get("contacts", [])):
+    for idx, contact in enumerate(display_contacts(report)):
         ctype = str(contact.get("type", "vdw"))
         style = edge_style(contact)
         rgb = style.color.lstrip("#")
@@ -694,11 +694,12 @@ def to_csv(report: dict, path: str | Path) -> Path:
     with dest.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
-        for c in report.get("contacts", []):
+        for c in display_contacts(report):
             res = c["residue_id"]
             flags = c.get("preset_flags", {})
             sapt = c.get("sapt_kcal_mol")
             sapt_val = sapt.get("sapt_all", "") if isinstance(sapt, dict) else (sapt if sapt is not None else "")
+            persistence = "Unvalidated" if str(c.get("type", "")) == "covalent" else c.get("persistence", "")
             writer.writerow(
                 {
                     "contact_id": c.get("contact_id", ""),
@@ -710,7 +711,7 @@ def to_csv(report: dict, path: str | Path) -> Path:
                     "protein_atoms": ";".join(str(a["name"]) for a in c.get("protein_atoms", [])),
                     "distance_angstrom": f"{float(c.get('distance', 0.0)):.3f}",
                     "tier": edge_style(c).tier,
-                    "persistence": c.get("persistence", ""),
+                    "persistence": persistence,
                     "uncertainty": c.get("uncertainty", ""),
                     "sapt_kcal_mol": sapt_val,
                     "ood": bool(c.get("ood", False)),

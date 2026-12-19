@@ -199,7 +199,7 @@ def fuse_report(
         "source": str(report.get("source", typed.structure.source)),
         "ligand": str(report.get("ligand", typed.structure.ligand_name)),
         "caveats": {
-            "persistence": "Stable over 10 ns MD starting from this pose.",
+            "persistence": "Stable over the 8 ns MISATO label window, starting from this pose.",
             "energy": (
                 "Relative interaction strength from a gas-phase SAPT model, not binding affinity."
                 if energy_used
@@ -208,6 +208,7 @@ def fuse_report(
         },
         "contacts": scored_contacts,
         "residue_summary": summaries,
+        "covalent_links": list(report.get("covalent_links", [])),
         "warnings": list(report.get("warnings", [])),
     }
 

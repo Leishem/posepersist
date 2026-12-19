@@ -104,5 +104,5 @@
 <line x1="656.5" y1="923" x2="678.5" y2="923" stroke="#7B2D8E" stroke-width="4" stroke-linecap="round"/>
 <text class="legend" x="684.5" y="927">Pi-sigma</text>
 </g>
-<text class="caveat" x="24" y="945">Persistence is the forecast probability that a contact present in this pose survives at least half of 10 ns of molecular dynamics. It is not a binding affinity and it is not a measurement.</text>
+<text class="caveat" x="24" y="945">Persistence is the forecast probability that a contact present in this pose survives at least half of an 8 ns window of molecular dynamics, the window the MISATO training labels cover. It is not a binding affinity and it is not a measurement.</text>
 </svg>

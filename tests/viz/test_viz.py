@@ -281,6 +281,7 @@ def test_pi_line_starts_at_ring_center_and_groups_filter() -> None:
     with_water = _select_contacts(contacts, mode="ml", show_weak=True, show_vdw=False, contact_group="conventional", show_water=True)
     assert any(item["contact_id"] == "w1" for item in with_water)
     assert in_contact_group("pi_sigma", "conventional")
+    assert in_contact_group("covalent", "conventional")
     assert in_contact_group("pi_pi_parallel", "pi contacts")
     assert not in_contact_group("pi_alkyl", "conventional")
     assert not in_contact_group("pi_alkyl", "pi contacts")

@@ -43,6 +43,7 @@
       "type": "array",
       "items": {"$ref": "#/$defs/residue_summary"}
     },
+    "covalent_links": {"type": "array"},
     "warnings": {"type": "array", "items": {"type": "string"}}
   },
   "$defs": {

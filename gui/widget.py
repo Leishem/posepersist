@@ -41,6 +41,7 @@ from viz.style import (
     CAVEAT_TEXT,
     UNSCOREABLE_LABEL,
     UNSCOREABLE_TYPES,
+    display_contacts,
     shown_contact_type,
     type_label,
 )
@@ -145,7 +146,7 @@ class InteractionAnalyzerWidget(QWidget):
 
     def __init__(self, parent=None, *, off_screen_3d: bool = False, use_default_ml: bool = False) -> None:
         super().__init__(parent)
-        self.setWindowTitle("PosePersist")
+        self.setWindowTitle("Interaction ML Analyzer")
         self._structure: Structure | None = None
         self._structure_path: Path | None = None
         self._ligand: str = "LIG"
@@ -348,7 +349,8 @@ class InteractionAnalyzerWidget(QWidget):
         self._layout = layout
         self.canvas2d.set_layout(layout, saved_positions=self._saved_disc_positions or None)
         self.view3d.set_complex(structure, report, self._visible_contacts(report))
-        types = sorted({shown_contact_type(c) for c in report.get("contacts", [])})
+        shown_pool = display_contacts(report)
+        types = sorted({shown_contact_type(c) for c in shown_pool})
         self.type_filter.blockSignals(True)
         cur = self.type_filter.currentText()
         self.type_filter.clear()
@@ -357,7 +359,12 @@ class InteractionAnalyzerWidget(QWidget):
             self.type_filter.setCurrentText(cur)
         self.type_filter.blockSignals(False)
         self._populate_table()
-        self.status_label.setText(f"Ready ({len(report.get('contacts', []))} contacts)")
+        n_covalent = sum(1 for contact in shown_pool if shown_contact_type(contact) == "covalent")
+        n_contacts = len(report.get("contacts", []))
+        if n_covalent:
+            self.status_label.setText(f"Ready ({n_contacts} contacts, {n_covalent} covalent)")
+        else:
+            self.status_label.setText(f"Ready ({n_contacts} contacts)")
         self.scoringCompleted.emit()
 
     def _on_scoring_failed(self, message: str) -> None:
@@ -403,7 +410,7 @@ class InteractionAnalyzerWidget(QWidget):
     def _visible_contacts(self, report: dict) -> list[dict]:
         """Return contacts that match the current view toggles. No physical units."""
         options = self._layout_kwargs()
-        return visible_contacts(list(report.get("contacts", [])), **options)
+        return visible_contacts(display_contacts(report), **options)
 
     def _set_ligand_choices(self, names: list[str], preferred: str | None = None) -> None:
         """Fill the ligand box without starting a score. No physical units."""
@@ -447,11 +454,8 @@ class InteractionAnalyzerWidget(QWidget):
             self.table.setSortingEnabled(True)
             return
         type_req = self.type_filter.currentText()
-        visible_ids = {id(contact) for contact in self._visible_contacts(self._report)}
         rows = []
-        for c in self._report.get("contacts", []):
-            if id(c) not in visible_ids:
-                continue
+        for c in self._visible_contacts(self._report):
             ctype = shown_contact_type(c)
             if type_req != "all" and ctype != type_req:
                 continue
@@ -502,7 +506,7 @@ class InteractionAnalyzerWidget(QWidget):
             return
         cid = str(id_item.data(Qt.ItemDataRole.UserRole))
         self.canvas2d.highlight_contact(cid)
-        contact = next((c for c in self._report.get("contacts", []) if str(c.get("contact_id", "")) == cid), None)
+        contact = next((c for c in display_contacts(self._report) if str(c.get("contact_id", "")) == cid), None)
         if contact is not None:
             self._show_contact_detail(contact)
 
@@ -526,7 +530,7 @@ class InteractionAnalyzerWidget(QWidget):
         if drawn in UNSCOREABLE_TYPES:
             pers_line = f"Persistence: {UNSCOREABLE_LABEL}"
         elif isinstance(pers, (int, float)):
-            pers_line = f"Persistence (10 ns MD from this pose): {float(pers):.3f}"
+            pers_line = f"Persistence (8 ns MD window from this pose): {float(pers):.3f}"
         else:
             pers_line = "Persistence: N/A"
         lines = [

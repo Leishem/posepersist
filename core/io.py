@@ -211,7 +211,12 @@ def _read_with_gemmi(
                 )
     chosen, altloc_notes = _select_altlocs(raw)
     warnings.extend(altloc_notes)
-    return _records_to_structure(chosen, path, ligand, ligand_chain, ligand_resseq, warnings)
+    structure = _records_to_structure(chosen, path, ligand, ligand_chain, ligand_resseq, warnings)
+    records = _deposit_from_gemmi(doc)
+    if not mmcif:
+        records.extend(_deposit_from_pdb_lines(path.read_text(encoding="utf-8", errors="replace").splitlines()))
+    _store_deposit_covalent(structure, records)
+    return structure
 
 
 def _parse_pdb_lines(
@@ -290,7 +295,9 @@ def _parse_pdb_lines(
     warnings = list(notes)
     if len(seen_models) > 1:
         warnings.append(f"file has models {sorted(seen_models)}; using model {model}")
-    return _records_to_structure(chosen, path, ligand, ligand_chain, ligand_resseq, warnings)
+    structure = _records_to_structure(chosen, path, ligand, ligand_chain, ligand_resseq, warnings)
+    _store_deposit_covalent(structure, _deposit_from_pdb_lines(lines))
+    return structure
 
 
 def _select_altlocs(raw: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
@@ -641,6 +648,127 @@ def _download(url: str, target: Path) -> None:
                 break
             handle.write(chunk)
     temporary.replace(target)
+
+
+def _atom_site(chain_id: str, resseq: int, icode: str, name: str, resname: str = "") -> dict[str, str | int]:
+    """Return a residue-atom identity. No physical units."""
+    return {
+        "chain_id": chain_id.strip(),
+        "resseq": int(resseq),
+        "icode": icode.strip(),
+        "name": name.strip(),
+        "resname": resname.strip(),
+    }
+
+
+def _deposit_from_gemmi(doc: object) -> list[dict[str, object]]:
+    """Read covalent connections from a gemmi structure. No physical units."""
+    records: list[dict[str, object]] = []
+    connections = getattr(doc, "connections", [])
+    for conn in connections:
+        kind = str(getattr(conn, "type", ""))
+        if "Covale" not in kind and "covale" not in kind.lower():
+            continue
+        partner1 = conn.partner1
+        partner2 = conn.partner2
+        records.append(
+            {
+                "atom1": _atom_site(
+                    str(partner1.chain_name),
+                    int(partner1.res_id.seqid.num or 0),
+                    str(partner1.res_id.seqid.icode or ""),
+                    str(partner1.atom_name),
+                    str(partner1.res_id.name),
+                ),
+                "atom2": _atom_site(
+                    str(partner2.chain_name),
+                    int(partner2.res_id.seqid.num or 0),
+                    str(partner2.res_id.seqid.icode or ""),
+                    str(partner2.atom_name),
+                    str(partner2.res_id.name),
+                ),
+                "conn_type": "covale",
+            }
+        )
+    return records
+
+
+def _deposit_from_pdb_lines(lines: list[str]) -> list[dict[str, object]]:
+    """Read LINK and CONECT records. No physical units."""
+    records: list[dict[str, object]] = []
+    serial_sites: dict[int, dict[str, str | int]] = {}
+    for line in lines:
+        if line.startswith("ATOM") or line.startswith("HETATM"):
+            serial_text = line[6:11].strip()
+            if not serial_text.isdigit():
+                continue
+            try:
+                resseq = int(line[22:26])
+            except ValueError:
+                continue
+            serial_sites[int(serial_text)] = _atom_site(
+                line[21],
+                resseq,
+                line[26],
+                line[12:16],
+                line[17:20],
+            )
+            continue
+        if line.startswith("LINK"):
+            padded = line.ljust(57)
+            try:
+                resseq1 = int(padded[22:26])
+                resseq2 = int(padded[52:56])
+            except ValueError:
+                continue
+            line = padded
+            records.append(
+                {
+                    "atom1": _atom_site(line[21], resseq1, line[26], line[12:16], line[17:20]),
+                    "atom2": _atom_site(line[51], resseq2, line[56], line[42:46], line[47:50]),
+                    "conn_type": "link",
+                }
+            )
+            continue
+        if line.startswith("CONECT"):
+            serials: list[int] = []
+            for start in range(6, 31, 5):
+                token = line[start : start + 5].strip()
+                if token.isdigit():
+                    serials.append(int(token))
+            if len(serials) < 2 or serials[0] not in serial_sites:
+                continue
+            origin = serial_sites[serials[0]]
+            for serial in serials[1:]:
+                partner = serial_sites.get(serial)
+                if partner is None:
+                    continue
+                records.append({"atom1": origin, "atom2": partner, "conn_type": "conect"})
+    return records
+
+
+def _store_deposit_covalent(structure: Structure, records: list[dict[str, object]]) -> None:
+    """Keep deposit covalent records on the structure. No physical units."""
+    unique: list[dict[str, object]] = []
+    seen: set[tuple[object, ...]] = set()
+    for record in records:
+        atom1 = record.get("atom1")
+        atom2 = record.get("atom2")
+        if not isinstance(atom1, dict) or not isinstance(atom2, dict):
+            continue
+        key = tuple(
+            sorted(
+                (
+                    (atom1.get("chain_id"), atom1.get("resseq"), atom1.get("icode"), atom1.get("name")),
+                    (atom2.get("chain_id"), atom2.get("resseq"), atom2.get("icode"), atom2.get("name")),
+                )
+            )
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(record)
+    structure.metadata["deposit_covalent"] = unique
 
 
 def _reindex(atoms: list[AtomRecord]) -> None:

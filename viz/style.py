@@ -14,8 +14,9 @@ from core.elements import WATER_NAMES
 # without the surrounding text should not infer one was used.
 CAVEAT_TEXT = (
     "Persistence is the forecast probability that a contact present in this pose "
-    "survives at least half of 10 ns of molecular dynamics. It is not a binding affinity "
-    "and it is not a measurement."
+    "survives at least half of an 8 ns window of molecular dynamics, the window the "
+    "MISATO training labels cover. It is not a binding affinity and it is not a "
+    "measurement."
 )
 
 # The two contact types the test split cannot support a within-type score for:
@@ -25,7 +26,7 @@ CAVEAT_TEXT = (
 # instead, so a number no part of the evaluation supports is never shown beside
 # numbers that are supported. Both the interface and the submission audit read
 # this one definition, so the two cannot drift apart.
-UNSCOREABLE_TYPES: frozenset[str] = frozenset({"bump", "pi_sigma"})
+UNSCOREABLE_TYPES: frozenset[str] = frozenset({"bump", "pi_sigma", "covalent"})
 UNSCOREABLE_LABEL = "Unvalidated"
 
 # Okabe-Ito / Paul Tol inspired palette grouped by interaction family.
@@ -61,6 +62,8 @@ TYPE_COLORS: dict[str, str] = {
     "donor_donor": "#D55E00",
     "acceptor_acceptor": "#C51B7D",
     "same_charge": "#882255",
+    # Covalent annotation: near-black, distinct from polar and clash colours
+    "covalent": "#222222",
 }
 
 # Contacts drawn from a ring or plane center, Discovery Studio style.
@@ -99,6 +102,7 @@ CONTACT_GROUPS: dict[str, frozenset[str]] = {
             "attractive_charge",
             "halogen",
             "metal_coordination",
+            "covalent",
             *_PI_STACK_TYPES,
         }
     ),
@@ -209,6 +213,7 @@ _TYPE_LABELS: dict[str, str] = {
     "donor_donor": "Donor-donor clash",
     "acceptor_acceptor": "Acceptor-acceptor clash",
     "same_charge": "Same-charge repulsion",
+    "covalent": "Covalent bond",
 }
 
 
@@ -229,12 +234,26 @@ def type_label(contact_type: str) -> str:
     return _TYPE_LABELS.get(contact_type, contact_type.replace("_", " "))
 
 
+def covalent_display_rows(report: dict) -> list[dict]:
+    """Return covalent annotations as display contacts. Distances stay Angstrom."""
+    from rules.engine import covalent_annotations
+
+    return covalent_annotations(report)
+
+
+def display_contacts(report: dict) -> list[dict]:
+    """Return scored contacts plus covalent annotations. Distances stay Angstrom."""
+    return [*list(report.get("contacts", [])), *covalent_display_rows(report)]
+
+
 def infer_tier(contact: dict) -> str:
     """Return strength tier from ML score or Phase 0 preset fallback. No units."""
     explicit = contact.get("tier")
     if isinstance(explicit, str) and explicit in TIER_ORDER:
         return explicit
     ctype = str(contact.get("type", ""))
+    if ctype == "covalent":
+        return "strong"
     if ctype in {"bump", "donor_donor", "acceptor_acceptor", "same_charge"}:
         return "repulsive"
     flags = contact.get("preset_flags", {})
@@ -273,6 +292,9 @@ def edge_style(contact: dict, *, uncertainty_threshold: float = 0.35) -> Contact
     dashed = ood or high_unc
     if ctype in {"bump", "donor_donor", "acceptor_acceptor", "same_charge"}:
         dashed = True
+    if ctype == "covalent":
+        dashed = False
+        opacity = 0.95
 
     dist = contact.get("distance")
     dist_txt = f"{float(dist):.2f} A" if isinstance(dist, (int, float)) else ""

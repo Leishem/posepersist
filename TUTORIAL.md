@@ -1,8 +1,8 @@
 # PosePersist
 
-This program reads one protein-ligand structure, finds geometric contacts, and places a probability next to each contact. The probability is the model's forecast that the contact is still present for at least half of 10 ns of molecular dynamics, starting from the coordinates you opened. The line under the window states the limit in the program's own words:
+This program reads one protein-ligand structure, finds geometric contacts, and places a probability next to each contact. The probability is the model's forecast that the contact is still present for at least half of an 8 ns window of molecular dynamics, starting from the coordinates you opened. Eight nanoseconds is the window the MISATO training labels cover: MISATO simulated each complex for 10 ns, discarded the first 2 ns as equilibration, and stored the remaining 8 ns. The line under the window states the limit in the program's own words:
 
-> Persistence is the forecast probability that a contact present in this pose survives at least half of 10 ns of molecular dynamics. It is not a binding affinity and it is not a measurement.
+> Persistence is the forecast probability that a contact present in this pose survives at least half of an 8 ns window of molecular dynamics, the window the MISATO training labels cover. It is not a binding affinity and it is not a measurement.
 
 Distances are Angstrom. The kind of distance depends on the contact. A hydrogen bond is reported as the hydrogen-to-acceptor distance. A pi-pi stack is reported as the distance between ring centroids.
 
@@ -73,7 +73,7 @@ The table on the right:
 
 Click a column header to sort. The Persist value is rounded to two decimal places in the table.
 
-`Unvalidated` is printed for steric clash and for pi-sigma. Those two types do not have enough persistent examples in the test set for a within-type score, so the window does not print a probability for them. The other four rows are probabilities from the gradient-boosted tree.
+`Unvalidated` is printed for steric clash, for pi-sigma, and for a protein-ligand covalent bond. Steric clash and pi-sigma do not have enough persistent examples in the test set for a within-type score. A covalent bond is drawn and left unscored. The other rows are probabilities from the gradient-boosted tree.
 
 ## 3. Read one contact
 
@@ -86,7 +86,7 @@ The detail panel reads:
 ```
 Contact: hbond-1 | Hydrogen bond
 Residue: A:295 PHE | Distance: 1.91 A
-Persistence (10 ns MD from this pose): 0.176
+Persistence (8 ns MD window from this pose): 0.176
 ```
 
 0.176 is the same probability the table shows as 0.18. Clicking a residue disc in the 2D diagram selects the same row.

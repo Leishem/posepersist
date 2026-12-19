@@ -21,6 +21,7 @@ from viz.style import (
     STACK_TYPES,
     TIER_ORDER,
     ContactStyle,
+    display_contacts,
     edge_style,
     in_contact_group,
     infer_tier,
@@ -363,13 +364,13 @@ def _select_contacts(
     for contact in contacts:
         ctype = shown_contact_type(contact)
         flags = contact.get("preset_flags", {})
-        if mode == "ds_compat":
+        if ctype != "covalent" and mode == "ds_compat":
             if ctype == "vdw":
                 if not (show_vdw and isinstance(flags, dict) and flags.get("ds_compat")):
                     continue
             elif not (isinstance(flags, dict) and flags.get("ds_compat")):
                 continue
-        else:
+        elif ctype != "covalent":
             tier = infer_tier(contact)
             if ctype == "vdw":
                 if not show_vdw:
@@ -685,7 +686,7 @@ def build_layout(
     lig_radius = float(np.max(np.linalg.norm(lig_coords_2d - center_xy, axis=1))) if len(lig_coords_2d) > 0 else 1.5
     hull_r = max(3.6, lig_radius + 2.4)
 
-    contacts = list(report.get("contacts", []))
+    contacts = display_contacts(report)
     filtered = visible_contacts(
         contacts,
         mode=mode,

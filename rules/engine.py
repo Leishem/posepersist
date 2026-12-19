@@ -10,16 +10,21 @@ from pathlib import Path
 
 import numpy as np
 import yaml
-from core.elements import vdw_sum
+from core.elements import element_key, vdw_sum
 from core.geometry import angle_deg, distance, neighbor_pairs, ring_normal_angle, ring_ring_offset
+from core.misato_naming import COVALENT_RADII_A
 from core.structure import AtomRecord, ChargeCenter, RingFeature, TypedComplex
 
 PRESETS = ("strict", "plip_like", "ds_compat", "candidates")
 _PRESET_FILES = ("strict", "plip_like", "ds_compat")
 _DISTANCE_TOKENS = ("dist", "offset", "margin", "overlap")
 _COVALENT_MAX_A = 2.0
+_COVALENT_TOLERANCE_A = 0.50
+_DEPOSIT_COVALENT_MAX_A = 3.0
+_COVALENT_SEARCH_A = 3.2
 _NEIGHBOR_A = 7.0
 _RING_ATOM_A = 8.0
+_ALL_PRESET_FLAGS = {name: True for name in PRESETS}
 
 _HALOGENS = {"F", "Cl", "Br", "I"}
 _LIGATING = {"N", "O", "S", "F", "Cl", "Br", "I"}
@@ -116,11 +121,7 @@ def _all_contacts(typed: TypedComplex, tables: dict[str, dict]) -> list[dict]:
     lig_xyz = np.vstack([atom.coord for atom in ligand])
     par_xyz = np.vstack([atom.coord for atom in partners])
     pairs = neighbor_pairs(lig_xyz, par_xyz, _NEIGHBOR_A)
-    covalent = {
-        (ligand[i].index, partners[j].index)
-        for i, j, dist in pairs
-        if dist < _COVALENT_MAX_A and "metal" not in ligand[i].flags and "metal" not in partners[j].flags
-    }
+    covalent = _covalent_pair_indices(typed)
     contacts: list[dict] = []
     occupied: set[tuple[int, int]] = set(covalent)
     contacts.extend(_hbonds(typed, by_index, ligand, partners, pairs, tables, covalent))
@@ -136,7 +137,7 @@ def _all_contacts(typed: TypedComplex, tables: dict[str, dict]) -> list[dict]:
                     occupied.add((i, j))
     contacts.extend(_hydrophobic_family(by_index, ligand, partners, pairs, tables, covalent))
     contacts.extend(_vdw_and_bump(ligand, partners, pairs, tables, occupied, covalent))
-    return contacts
+    return [contact for contact in contacts if not _contact_hits_covalent(contact, covalent)]
 
 
 def _hbonds(
@@ -920,28 +921,193 @@ def _residue_summary(rows: list[dict]) -> list[dict]:
     return summary
 
 
+def covalent_pair_limit(element_a: str, element_b: str) -> float:
+    """Return the covalent distance limit for one element pair, in Angstrom.
+
+    The limit is the sum of Cordero covalent radii plus 0.50 Angstrom. An
+    element missing from that table falls back to 2.0 Angstrom.
+    """
+    radius_a = COVALENT_RADII_A.get(element_key(element_a))
+    radius_b = COVALENT_RADII_A.get(element_key(element_b))
+    if radius_a is None or radius_b is None:
+        return _COVALENT_MAX_A
+    return float(radius_a + radius_b + _COVALENT_TOLERANCE_A)
+
+
 def covalent_links(typed: TypedComplex) -> list[dict]:
-    """Flag ligand-protein heavy pairs closer than 2.0 Angstrom. Metals are excluded."""
+    """Flag ligand-protein covalent bonds. Distances are Angstrom.
+
+    A pair is covalent when a deposit LINK, CONECT, or mmCIF covale record
+    names it, or when the heavy-atom distance is within the element-pair
+    covalent radii plus 0.50 Angstrom. Metals are excluded. These links are
+    annotations. They are not added to the scored contact list.
+    """
     ligand = [atom for atom in typed.atoms if atom.role == "ligand" and atom.element != "H"]
     protein = [atom for atom in typed.atoms if atom.role == "protein" and atom.element != "H"]
-    if not ligand or not protein:
-        return []
-    pairs = neighbor_pairs(
-        np.vstack([atom.coord for atom in ligand]),
-        np.vstack([atom.coord for atom in protein]),
-        _COVALENT_MAX_A,
-    )
-    links = []
-    for i, j, dist in pairs:
-        if "metal" in ligand[i].flags or "metal" in protein[j].flags:
+    found: dict[tuple[int, int], dict] = {}
+    if ligand and protein:
+        pairs = neighbor_pairs(
+            np.vstack([atom.coord for atom in ligand]),
+            np.vstack([atom.coord for atom in protein]),
+            _COVALENT_SEARCH_A,
+        )
+        for i, j, dist in pairs:
+            left = ligand[i]
+            right = protein[j]
+            if "metal" in left.flags or "metal" in right.flags:
+                continue
+            if dist <= covalent_pair_limit(left.element, right.element) + 1e-9:
+                found[(left.index, right.index)] = {
+                    "ligand": left,
+                    "protein": right,
+                    "distance": float(dist),
+                    "source": "radii",
+                }
+    for ligand_atom, protein_atom in _deposit_pairs(typed):
+        dist = distance(ligand_atom.coord, protein_atom.coord)
+        if dist > _DEPOSIT_COVALENT_MAX_A:
+            typed.structure.warnings.append(
+                "deposit covalent record "
+                f"{ligand_atom.chain_id}:{ligand_atom.resseq}:{ligand_atom.name}-"
+                f"{protein_atom.chain_id}:{protein_atom.resseq}:{protein_atom.name} "
+                f"is {dist:.2f} Angstrom apart and was not drawn"
+            )
             continue
+        key = (ligand_atom.index, protein_atom.index)
+        current = found.get(key)
+        found[key] = {
+            "ligand": ligand_atom,
+            "protein": protein_atom,
+            "distance": float(dist),
+            "source": "deposit" if current is None or current["source"] == "radii" else current["source"],
+        }
+        if current is not None:
+            found[key]["source"] = "deposit"
+    links = []
+    ordered = sorted(found.values(), key=lambda item: (item["protein"].chain_id, item["protein"].resseq, item["distance"], item["ligand"].index))
+    for ordinal, item in enumerate(ordered, start=1):
+        ligand_atom = item["ligand"]
+        protein_atom = item["protein"]
         links.append(
             {
-                "ligand_atom": ligand[i].index,
-                "protein_atom": protein[j].index,
-                "distance": round(dist, 4),
+                "contact_id": f"covalent-{ordinal}",
+                "type": "covalent",
+                "ligand_atom": ligand_atom.index,
+                "protein_atom": protein_atom.index,
+                "ligand_atoms": [_atom_json(ligand_atom)],
+                "protein_atoms": [_atom_json(protein_atom)],
+                "residue_id": protein_atom.residue_id(),
+                "distance": round(float(item["distance"]), 4),
+                "angles": {},
+                "geometry": {},
+                "preset_flags": dict(_ALL_PRESET_FLAGS),
+                "source": item["source"],
             }
         )
     typed.structure.metadata["covalent_links"] = links
     return links
+
+
+def covalent_annotations(report: dict) -> list[dict]:
+    """Return covalent links as display contacts. Distances stay Angstrom."""
+    rows: list[dict] = []
+    for ordinal, link in enumerate(report.get("covalent_links") or [], start=1):
+        if not isinstance(link, dict):
+            continue
+        if not isinstance(link.get("ligand_atoms"), list) or not isinstance(link.get("residue_id"), dict):
+            continue
+        row = dict(link)
+        row["type"] = "covalent"
+        row.setdefault("contact_id", f"covalent-{ordinal}")
+        row.setdefault("angles", {})
+        row.setdefault("preset_flags", dict(_ALL_PRESET_FLAGS))
+        rows.append(row)
+    return rows
+
+
+def _covalent_pair_indices(typed: TypedComplex) -> set[tuple[int, int]]:
+    """Return ligand-protein covalent index pairs. Distances are Angstrom."""
+    links = typed.structure.metadata.get("covalent_links")
+    if not isinstance(links, list):
+        links = covalent_links(typed)
+    pairs: set[tuple[int, int]] = set()
+    for link in links:
+        if not isinstance(link, dict):
+            continue
+        ligand_index = link.get("ligand_atom")
+        protein_index = link.get("protein_atom")
+        if isinstance(ligand_index, int) and isinstance(protein_index, int):
+            pairs.add((ligand_index, protein_index))
+    return pairs
+
+
+def _contact_hits_covalent(contact: dict, covalent: set[tuple[int, int]]) -> bool:
+    """Return True when a contact uses a covalent heavy-atom pair. No units."""
+    for ligand_index in contact["ligand_indices"]:
+        for protein_index in contact["protein_indices"]:
+            if (int(ligand_index), int(protein_index)) in covalent:
+                return True
+    return False
+
+
+def _deposit_pairs(typed: TypedComplex) -> list[tuple[AtomRecord, AtomRecord]]:
+    """Resolve deposit covalent records onto ligand-protein atoms. No units."""
+    records = typed.structure.metadata.get("deposit_covalent")
+    if not isinstance(records, list):
+        return []
+    by_site: dict[tuple[str, int, str, str], list[AtomRecord]] = {}
+    for atom in typed.atoms:
+        if atom.element == "H":
+            continue
+        key = (atom.chain_id, atom.resseq, atom.icode.strip(), atom.name.strip())
+        by_site.setdefault(key, []).append(atom)
+    pairs: list[tuple[AtomRecord, AtomRecord]] = []
+    seen: set[tuple[int, int]] = set()
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        left = _match_deposit_atom(record.get("atom1"), by_site)
+        right = _match_deposit_atom(record.get("atom2"), by_site)
+        if left is None or right is None:
+            continue
+        if left.role == "ligand" and right.role == "protein":
+            ligand_atom, protein_atom = left, right
+        elif right.role == "ligand" and left.role == "protein":
+            ligand_atom, protein_atom = right, left
+        else:
+            continue
+        if "metal" in ligand_atom.flags or "metal" in protein_atom.flags:
+            continue
+        key = (ligand_atom.index, protein_atom.index)
+        if key in seen:
+            continue
+        seen.add(key)
+        pairs.append((ligand_atom, protein_atom))
+    return pairs
+
+
+def _match_deposit_atom(
+    site: object,
+    by_site: dict[tuple[str, int, str, str], list[AtomRecord]],
+) -> AtomRecord | None:
+    """Return the atom named by a deposit record. No physical units."""
+    if not isinstance(site, dict):
+        return None
+    try:
+        key = (
+            str(site.get("chain_id", "")).strip(),
+            int(site.get("resseq", 0)),
+            str(site.get("icode", "")).strip(),
+            str(site.get("name", "")).strip(),
+        )
+    except (TypeError, ValueError):
+        return None
+    hits = by_site.get(key) or []
+    if len(hits) == 1:
+        return hits[0]
+    resname = str(site.get("resname", "")).strip().upper()
+    named = [atom for atom in hits if atom.resname.upper() == resname]
+    if len(named) == 1:
+        return named[0]
+    return hits[0] if hits else None
 
